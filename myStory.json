@@ -1,58 +1,169 @@
 {
-    "Title": "Campus Life on the West Side",
-    "Credits": "Created by Adam Smith (amsmith@ucsc.edu).",
-    "InitialLocation": "Kresge",
+    "Title": "Escape",
+    "Credits": "Created by Sharon Alcocer (shalcoce@ucsc.edu).",
+    "InitialLocation": "Outside",
     "Locations": {
-        "Kresge": {
-            "Body": "This is Kresge College, lots of nice trees.",
+        "Outside": {
+            "Body": "You are outside with no internet and it's so cold. It looks like there is a house infront of you and it looks warm. Go in the house for shelter.",
             "Choices": [
                 {
-                    "Text": "South",
-                    "Target": "Porter"
+                    "Text": "Inside",
+                    "Target": "Foyer"
                 }
             ]
         },
-        "Porter": {
-            "Body": "This is Porter College, the trees are nice here too.",
+        "Foyer": {
+            "Body": "Oh no you are locked inside. Maybe it was a bad idea to come in here. There has to be another way out.",
             "Choices": [
                 {
-                    "Text": "North",
-                    "Target": "Kresge"
+                    "Text": "Living Room",
+                    "Target": "Living Room"
                 },
                 {
-                    "Text": "South",
-                    "Target": "Rachel Carson"
-                }
-            ]
-        },
-        "Rachel Carson": {
-            "Body": "Rachel Carson College, more sun and fewer trees.",
-            "Choices": [
-                {
-                    "Text": "North",
-                    "Target": "Porter"
+                    "Text": "Dining Room",
+                    "Target": "Dining Room"
                 },
                 {
-                    "Text": "South",
-                    "Target": "Oakes"
+                    "Text": "Kitchen",
+                    "Target": "Kitchen"
                 }
             ]
         },
-        "Oakes": {
-            "Body": "Oakes College, even the buildings have tree bark on them.",
+        "Kitchen": {
+            "Body": "The kitchen looks so dirty. There is a fridge, a trash can, and a few drawers.",
             "Choices": [
                 {
-                    "Text": "North",
-                    "Target": "Rachel Carson"
+                    "Text": "Foyer",
+                    "Target": "Foyer"
                 },
                 {
-                    "Text": "South",
-                    "Target": "Beyond"
+                    "Text": "Dining Room",
+                    "Target": "Dining Room"
+                },
+                {
+                    "Text": "Open Fridge",
+                    "Target": "Fridge"
+                    
+                },
+                {
+                    "Text": "Search Trash Can",
+                    "Target": "Trash Can",
+                    "action": "getKey"
+                },
+                {
+                    "Text": "Check Drawer",
+                    "Target": "Inside Drawer"
                 }
             ]
         },
-        "Beyond": {
-            "Body": "Grass, don't forget to check for ticks!"
+        "Fridge": {
+            "Body": "The fridge hums quietly.",
+            "Choices": [
+                {
+                    "Text": "Go back",
+                    "Target": "Kitchen"
+                }
+            ]
+        },
+        "Trash Can": {
+            "Body": "",
+            "Choices": [
+                {
+                    "Text": "Go back",
+                    "Target": "Kitchen"
+                }
+            ]
+        },
+        "Inside Drawer": {
+            "Body": "This drawer is empty.",
+            "Choices": [
+                {
+                    "Text": "Go back",
+                    "Target": "Kitchen"
+                }
+            ]
+        },
+        "Living Room": {
+            "Body": "Huh there's a fireplace. This living room looks kinda cozy.",
+            "Choices": [
+                {
+                    "Text": "Foyer",
+                    "Target": "Foyer"
+                },
+                {
+                    "Text": "Hallway",
+                    "Target": "Hallway"
+                }
+            ]
+        },
+        "Dining Room": {
+            "Body": "You are now in the dining room.",
+            "Choices": [
+                {
+                    "Text": "Foyer",
+                    "Target": "Foyer"
+                },
+                {
+                    "Text": "Basement",
+                    "Target": "Basement"
+                },
+                {
+                    "Text": "Hallway",
+                    "Target": "Hallway"
+                },
+                {
+                    "Text": "Kitchen",
+                    "Target": "Kitchen"
+                }
+            ]
+        },
+        "Hallway": {
+            "Body": "This hallway is so spooky.",
+            "Choices": [
+                {
+                    "Text": "Living Room",
+                    "Target": "Living Room"
+                },
+                {
+                    "Text": "Dining Room",
+                    "Target": "Dining Room"
+                },
+                {
+                    "Text": "Bedroom",
+                    "Target": "Bedroom"
+                }
+            ]
+        },
+        "Bedroom": {
+            "Body": "There is a hidden door in here.",
+            "Choices": [
+                {
+                    "Text": "Open hidden door",
+                    "Target": "Hidden Door",
+                    "requiresKey": true
+                },
+                {
+                    "Text": "Go back to Hallway",
+                    "Target": "Hallway"
+                }
+            ]
+        },
+        "Basement": {
+            "Body": "It's so cold and scary in here!.",
+            "Choices": [
+                {
+                    "Text": "Turn radio on/off",
+                    "Target": "Basement",
+                    "action": "radio"
+                },
+                {
+                    "Text": "Go back",
+                    "Target": "Dining Room"
+                }
+            ]
+        },
+        "Hidden Door": {
+            "Body": "Oh my god! You made it out! Good job!"
         }
     }
 }
